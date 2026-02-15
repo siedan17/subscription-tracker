@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscription Tracker</title>
+    <link rel="stylesheet" href="https://unpkg.com/tabulator-tables@6.3.1/dist/css/tabulator_simple.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- View 1: Database Selector -->
+    <div id="db-selector" class="view">
+        <div class="container">
+            <h1>Subscription Tracker</h1>
+            <p class="subtitle">Select or create a database to get started.</p>
+
+            <div class="section">
+                <h2>Default Directory</h2>
+                <p id="default-dir" class="mono"></p>
+            </div>
+
+            <div class="section">
+                <h2>Available Databases</h2>
+                <div id="db-list"></div>
+                <p id="db-list-empty" class="muted" style="display:none;">No databases found.</p>
+            </div>
+
+            <div class="section">
+                <h2>Create New Database</h2>
+                <div class="inline-form">
+                    <input type="text" id="new-db-name" placeholder="database-name">
+                    <button id="btn-create-db">Create</button>
+                </div>
+                <p id="create-db-error" class="error"></p>
+            </div>
+
+            <div class="section">
+                <h2>Open Other Location</h2>
+                <div class="inline-form">
+                    <input type="text" id="open-db-path" placeholder="/full/path/to/file.db">
+                    <button id="btn-open-path">Open</button>
+                </div>
+                <p id="open-path-error" class="error"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- View 2: Main App -->
+    <div id="main-app" class="view" style="display:none;">
+        <div class="container">
+            <header>
+                <div class="header-info">
+                    <h1>Subscription Tracker</h1>
+                    <p class="mono" id="active-db-info"></p>
+                </div>
+                <button id="btn-switch-db">Switch Database</button>
+            </header>
+
+            <div class="section">
+                <h2>Add Subscription</h2>
+                <form id="add-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="add-name">Name</label>
+                            <input type="text" id="add-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="add-price">Price</label>
+                            <input type="number" id="add-price" step="0.01" min="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="add-payments">Payments/Year</label>
+                            <input type="number" id="add-payments" min="1" step="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="add-tags">Tags</label>
+                            <input type="text" id="add-tags" placeholder="tag1, tag2">
+                        </div>
+                        <div class="form-group form-submit">
+                            <button type="submit">Add</button>
+                        </div>
+                    </div>
+                </form>
+                <p id="add-form-error" class="error"></p>
+            </div>
+
+            <div class="section">
+                <div class="filter-row">
+                    <label>Filter by tag:</label>
+                    <div id="tag-filter-badges"></div>
+                    <button id="btn-clear-tags" class="secondary">Clear</button>
+                </div>
+            </div>
+
+            <div class="section totals-row">
+                <span>Total Monthly: <strong id="total-monthly-cost">0.00</strong> &euro;</span>
+                <span>Total Annual: <strong id="total-annual-cost">0.00</strong> &euro;</span>
+            </div>
+
+            <div class="section">
+                <div id="items-table"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/tabulator-tables@6.3.1/dist/js/tabulator.min.js"></script>
+    <script src="/static/app.js"></script>
+</body>
+</html>

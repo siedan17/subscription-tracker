@@ -1,0 +1,16 @@
+[tool.poetry]
+name = "abos"
+version = "0.1.0"
+description = "Subscription Tracker Desktop App"
+authors = ["Daniel"]
+package-mode = false
+
+[tool.poetry.dependencies]
+python = "^3.10"
+flask = "^3.1.2"
+pyyaml = "^6.0"
+
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
